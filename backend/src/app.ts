@@ -16,7 +16,7 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: env.CORS_ORIGIN,
+  origin: env.CORS_ORIGIN.split(',').map(o => o.trim()),
   credentials: true,
 }));
 app.use(express.json());
