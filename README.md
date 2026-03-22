@@ -5,8 +5,7 @@ A premium, modern, and video-centric Learning Management System (LMS) designed f
 ---
 
 ## 🔗 Live Demo
-> **Note**: This project is ready for deployment. Add your live URL below once deployed.
-[🚀 View Live Project](https://your-deployment-link.com)
+🚀 View Live Project https://lmsplatform24.vercel.app
 
 ---
 
