@@ -15,10 +15,17 @@ import adminRoutes from './modules/admin/routes';
 const app = express();
 
 // Middleware
+const allowedOrigins = env.CORS_ORIGIN.split(',').map(o => o.trim());
+
 app.use(cors({
-  origin: env.CORS_ORIGIN.split(',').map(o => o.trim()),
+  origin: allowedOrigins,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true,
 }));
+
+// Handle preflight requests explicitly
+app.options('*', cors());
 app.use(express.json());
 app.use(cookieParser());
 app.use(requestLogger);
